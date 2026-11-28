@@ -178,6 +178,14 @@ new integration (single-eval mode only for this first release) — batch
 evaluation, policy sync, and the other modes documented above remain
 GitHub-Action-only for now.
 
+## Explore before connecting a workflow
+
+- [Change Check](https://www.atlasent.io/change-check?utm_source=action&utm_medium=readme): inspect evidence available from a public GitHub pull request.
+- [Approval Tester](https://www.atlasent.io/approval-tester?utm_source=action&utm_medium=readme): explore an example approval rule.
+- [Change-control self-check](https://www.atlasent.io/production-change-check?utm_source=action&utm_medium=readme): identify questions about your deployment process.
+
+These checks do not prove deployment, authorization or non-bypassable enforcement. Use a harmless test target to validate the enrolled workflow and permit-verification boundary before enabling production protection. Confirm native effects separately.
+
 ## Customer integration starters
 
 - [Salesforce change gate](./examples/salesforce-change-gate/) — a customer-owned, sandbox-first workflow that combines GitHub approvals, Gearset validation evidence, an artifact-bound AtlaSent permit, Salesforce CLI execution, independent observation, and AtlaSent execution closeout. It does not require access to any private AtlaSent source repository.
