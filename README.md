@@ -829,7 +829,7 @@ The AtlaSent API reference documents the full evidence-profile field set per
 
 ## Change Check for private repositories
 
-> **Unreleased candidate.** Do not use the floating `@v1` tag for this mode until a release explicitly includes it. Private-repository workflow acceptance is still required.
+> **Unreleased candidate.** Do not use the floating `@v1` tag for this mode until a release explicitly includes it. Private-repository workflow acceptance is still required. The procedure, a ready-made workflow and a checklist are in [docs/acceptance/change-check-private-repo.md](docs/acceptance/change-check-private-repo.md).
 
 The website's [Change Check](https://www.atlasent.io/change-check) reads
 GitHub's public API from your browser, so it only works on public
