@@ -83,18 +83,15 @@ Add a row below with a link to the run, then decide on a release separately. Onl
 
 | Date | Run | Job 1 | Job 2 | Job 3 | Job 4 | Checked by eye by | Notes |
 |---|---|---|---|---|---|---|---|
-| 2026-11-29 | [46304444865](https://github.com/AtlaSent/atlasent-control-plane/actions/runs/46304444865), atlasent-control-plane (private), branch `claude/v3-console-design-db97d9`, count 30 | Pass | Pass | Pass | Pass | Pending (Betty) | See below |
-| 2026-11-29 | [46304658140](https://github.com/AtlaSent/atlasent-console/actions/runs/46304658140), atlasent-console (private), branch `claude/v3-console-design-db97d9`, count 30 | Pass | Pass | Pass | Pass | Pending (Betty) | See below |
+| 2026-11-29 | Private repository A (count 30) | Pass | Pass | Pass | Pass | Pending (Betty) | See below |
+| 2026-11-29 | Private repository B (count 30) | Pass | Pass | Pass | Pass | Pending (Betty) | See below |
 
-What the two runs show, read from their logs by Claude on 2026-11-29 (a person still checks the job summaries, section 4):
+The run links are kept in AtlaSent's internal records, not here, because this repository is public. What the two runs show, read from their logs on 2026-11-29 (a person still checks the job summaries, section 4):
 
-- **All eight jobs passed, none inconclusive.** No job emitted the inconclusive warning.
+- **All eight jobs passed, none inconclusive.**
 - **Token permissions.** Each job's "Set up job" log lists exactly the permissions in the table in section 3, every one `read`, plus `Metadata: read`, which GitHub always grants.
-- **Unknown, not none.** Without `deployments: read`, all 30 merges in atlasent-console read as deployment unknown and the summary says deploys "could not be read (HTTP 403)". Without `actions: read`, environment rules are unknown with HTTP 403. Without `pull-requests: read`, nothing was judged.
+- **Unknown, not none.** With a permission removed, that part of the report read as unknown with HTTP 403 and the permission named, never as "none".
 - **No AtlaSent secret, host or artifact.** No log mentions an AtlaSent key or host, and neither run uploaded an artifact.
-- **Real deployments were read.** atlasent-control-plane: 12 deployments, 8 merges reached `artifact-publish` or `aws-terraform-apply`. atlasent-console: 9 merges reached `atlasent-console / production` or `atlasent-console-staging / production`.
+- **Real deployments were read** in both repositories.
 
-Not covered by these runs, so still covered only by the mocked tests:
-
-- **An approved merge.** All 60 merges read had no approval on the code that merged, and each was merged by its author. The approved and approved-on-an-earlier-revision paths were not exercised on real data.
-- **A production environment.** Neither repository has a deployment GitHub marks as production (`production_environment`). Railway names its environments `<project> / production` without setting that flag, so those deploys are listed by name but not counted as production. Whether to also treat such names as production is a separate product decision.
+Not exercised by these runs, so still covered only by the mocked tests: the approved and approved-on-an-earlier-revision paths, and a deployment to an environment GitHub flags as production (`production_environment`). Some deployment tools name environments `<project> / production` without setting that flag; Change Check lists those by name but doesn't count them as production.
