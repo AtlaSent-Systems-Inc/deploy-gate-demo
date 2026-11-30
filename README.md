@@ -46,13 +46,13 @@ self-hosted or dedicated runtime.
 
 ## Release status
 
-**v1.11.0 is the current release.** The floating `v1` tag points to it. Every
+**v1.12.0 is the current release.** The floating `v1` tag points to it. Every
 release since v1.6.0 includes the security fix preventing caller-supplied context
 from overriding verified GitHub-derived facts.
 
 Use `AtlaSent/atlasent-action@v1` for the normal floating-major
 form. Organizations that require an immutable dependency pin can use
-`AtlaSent/atlasent-action@0c656dbc0376c7bb9cc00e355a62200efeebb5ae` (v1.11.0).
+`AtlaSent/atlasent-action@dffbc7571e427653efd4996026d3f5dac693ccf1` (v1.12.0).
 
 ## Quick start
 
@@ -829,7 +829,7 @@ The AtlaSent API reference documents the full evidence-profile field set per
 
 ## Change Check for private repositories
 
-> **Not in a release yet.** `@v1` does not include this mode until the next release. Private-repository acceptance ran on 2026-11-29 in two private repositories and passed; the results, what they did not cover, the workflow and the checklist are in [docs/acceptance/change-check-private-repo.md](docs/acceptance/change-check-private-repo.md).
+> **Released in v1.12.0.** Private-repository acceptance ran on 2026-11-29 in two private repositories and passed; the results, what they did not cover, the workflow and the checklist are in [docs/acceptance/change-check-private-repo.md](docs/acceptance/change-check-private-repo.md).
 
 The website's [Change Check](https://www.atlasent.io/change-check) reads
 GitHub's public API from your browser, so it only works on public

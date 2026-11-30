@@ -1,6 +1,6 @@
 # Change Check: private-repository acceptance
 
-Change Check (`change-check: "true"`, added in #224) has been tested only with a mocked GitHub API. Before any release includes it, run it once from a workflow in a real **private** repository and record the result here. This page says how, what each part proves, and what a person still has to look at.
+Change Check (`change-check: "true"`, added in #224, released in v1.12.0) was first tested only with a mocked GitHub API, so it was run once from a workflow in real **private** repositories before the release, with the results recorded here. Run it again the same way after a change to Change Check. This page says how, what each part proves, and what a person still has to look at.
 
 It releases nothing and changes nothing in the test repository: every job's token is read-only.
 
@@ -31,7 +31,7 @@ Without merges, job 1 is **inconclusive**. Without a deployment, job 3 is inconc
 | `docs/acceptance/change-check-private-repo.yml` | `.github/workflows/change-check-acceptance.yml` |
 | `docs/acceptance/check-report.mjs` | `.github/acceptance/check-report.mjs` |
 
-The workflow pins this action to commit `826a1d7b2617ce3aaa3ef918c33664fb6a77ec86`, the merge of #224. It doesn't use `@v1`, because no release includes Change Check yet.
+The workflow pins this action to commit `826a1d7b2617ce3aaa3ef918c33664fb6a77ec86`, the merge of #224. v1.12.0 is the same commit, so `@v1.12.0` or `@v1` works too.
 
 ## 3. Run it
 
