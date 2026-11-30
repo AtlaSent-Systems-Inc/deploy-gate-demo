@@ -1,0 +1,81 @@
+# Change Check acceptance on a private repository.
+# Copy to .github/workflows/change-check-acceptance.yml in a PRIVATE test repository, together with
+# docs/acceptance/check-report.mjs copied to .github/acceptance/check-report.mjs. Run it from the
+# Actions tab (it never runs on its own). Full procedure: docs/acceptance/change-check-private-repo.md.
+#
+# Four jobs, one per permission set. Each runs Change Check, then check-report.mjs, which fails the
+# job if the report is wrong for that permission set or carries anything it shouldn't.
+#
+# Pinned to the commit that added Change Check (atlasent-action #224), not @v1: no release includes it yet.
+name: Change Check acceptance
+
+on:
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "How many recent merges to read (1 to 30)"
+        default: "10"
+
+# Nothing by default. Each job grants only reads, so no job can change the repository.
+permissions: {}
+
+jobs:
+  full:
+    name: "1. All four permissions"
+    runs-on: ubuntu-latest
+    permissions: { contents: read, pull-requests: read, deployments: read, actions: read }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false, sparse-checkout: .github/acceptance }
+      - id: cc
+        uses: AtlaSent/atlasent-action@826a1d7b2617ce3aaa3ef918c33664fb6a77ec86 # Change Check, #224
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        with: { change-check: "true", change-check-count: "${{ inputs.count }}" }
+      - name: Check the report
+        env: { REPORT: "${{ steps.cc.outputs.change-check-report }}", SUMMARY: "${{ steps.cc.outputs.change-check-summary }}", TOKEN: "${{ github.token }}" }
+        run: node .github/acceptance/check-report.mjs full || { c=$?; [ $c -eq 2 ] && echo "::warning::Inconclusive, see the log above" && exit 0; exit $c; }
+
+  no-deployments:
+    name: "2. Without deployments: read"
+    runs-on: ubuntu-latest
+    permissions: { contents: read, pull-requests: read, actions: read }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false, sparse-checkout: .github/acceptance }
+      - id: cc
+        uses: AtlaSent/atlasent-action@826a1d7b2617ce3aaa3ef918c33664fb6a77ec86 # Change Check, #224
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        with: { change-check: "true", change-check-count: "${{ inputs.count }}" }
+      - name: Check the report
+        env: { REPORT: "${{ steps.cc.outputs.change-check-report }}", SUMMARY: "${{ steps.cc.outputs.change-check-summary }}", TOKEN: "${{ github.token }}" }
+        run: node .github/acceptance/check-report.mjs no-deployments || { c=$?; [ $c -eq 2 ] && echo "::warning::Inconclusive, see the log above" && exit 0; exit $c; }
+
+  no-environments:
+    name: "3. Without actions: read"
+    runs-on: ubuntu-latest
+    permissions: { contents: read, pull-requests: read, deployments: read }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false, sparse-checkout: .github/acceptance }
+      - id: cc
+        uses: AtlaSent/atlasent-action@826a1d7b2617ce3aaa3ef918c33664fb6a77ec86 # Change Check, #224
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        with: { change-check: "true", change-check-count: "${{ inputs.count }}" }
+      - name: Check the report
+        env: { REPORT: "${{ steps.cc.outputs.change-check-report }}", SUMMARY: "${{ steps.cc.outputs.change-check-summary }}", TOKEN: "${{ github.token }}" }
+        run: node .github/acceptance/check-report.mjs no-environments || { c=$?; [ $c -eq 2 ] && echo "::warning::Inconclusive, see the log above" && exit 0; exit $c; }
+
+  no-pull-requests:
+    name: "4. Without pull-requests: read"
+    runs-on: ubuntu-latest
+    permissions: { contents: read, deployments: read, actions: read }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false, sparse-checkout: .github/acceptance }
+      - id: cc
+        uses: AtlaSent/atlasent-action@826a1d7b2617ce3aaa3ef918c33664fb6a77ec86 # Change Check, #224
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        with: { change-check: "true", change-check-count: "${{ inputs.count }}" }
+      - name: Check the report
+        env: { REPORT: "${{ steps.cc.outputs.change-check-report }}", SUMMARY: "${{ steps.cc.outputs.change-check-summary }}", TOKEN: "${{ github.token }}" }
+        run: node .github/acceptance/check-report.mjs no-pull-requests || { c=$?; [ $c -eq 2 ] && echo "::warning::Inconclusive, see the log above" && exit 0; exit $c; }
