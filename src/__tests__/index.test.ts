@@ -161,11 +161,11 @@ beforeEach(() => {
     },
     source: {
       issuer: "https://token.actions.githubusercontent.com",
-      repository: "AtlaSent-Systems-Inc/app",
+      repository: "AtlaSent/app",
       repository_id: "123",
       ref: "refs/heads/main",
       sha: "abc123",
-      workflow_ref: "AtlaSent-Systems-Inc/app/.github/workflows/deploy.yml@refs/heads/main",
+      workflow_ref: "AtlaSent/app/.github/workflows/deploy.yml@refs/heads/main",
       actor: "tester",
       actor_id: "42",
       run_id: "100",
@@ -1517,7 +1517,7 @@ describe("verify-only execution boundary", () => {
 describe("verified/derived context fields resist operator override", () => {
   function setGitHubContext(overrides: Partial<Record<string, string>> = {}) {
     const defaults: Record<string, string> = {
-      GITHUB_REPOSITORY: "AtlaSent-Systems-Inc/atlasent-keys",
+      GITHUB_REPOSITORY: "AtlaSent/atlasent-keys",
       GITHUB_REF: "refs/heads/main",
       GITHUB_SHA: "abc123real",
       GITHUB_RUN_ID: "999",
@@ -1580,7 +1580,7 @@ describe("verified/derived context fields resist operator override", () => {
     setApiKey();
     setInput("action", "production.deploy");
     setGitHubContext({
-      GITHUB_REPOSITORY: "AtlaSent-Systems-Inc/atlasent-keys",
+      GITHUB_REPOSITORY: "AtlaSent/atlasent-keys",
       GITHUB_REF: "refs/heads/main",
       GITHUB_SHA: "realsha123",
       GITHUB_WORKFLOW: "publish-trust-root",
@@ -1604,7 +1604,7 @@ describe("verified/derived context fields resist operator override", () => {
 
     const calls = (mockEnforce as unknown as { mock: { calls: Array<Array<unknown>> } }).mock.calls;
     const enforceConfig = calls[0][0] as { context: Record<string, unknown> };
-    expect(enforceConfig.context["repository"]).toBe("AtlaSent-Systems-Inc/atlasent-keys");
+    expect(enforceConfig.context["repository"]).toBe("AtlaSent/atlasent-keys");
     expect(enforceConfig.context["ref"]).toBe("refs/heads/main");
     expect(enforceConfig.context["sha"]).toBe("realsha123");
     expect(enforceConfig.context["workflow"]).toBe("publish-trust-root");
