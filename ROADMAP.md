@@ -13,6 +13,10 @@
 > like `v2-batch`/`v2-streaming`) are preserved per Doctrine 4 — they
 > are schema-history and code artifacts, not platform-version labels.
 
+> **Snapshot.** The status sections below were written in May 2026 and are
+> kept as a record. The current release is in the [README](README.md) and
+> [CHANGELOG](CHANGELOG.md).
+
 GitHub Action that gates CI deploys on an AtlaSent `allow` decision.
 Distributed via the GitHub Marketplace. The action is a thin client
 over the stable `/v1/*` wire contract.
@@ -64,7 +68,7 @@ SemVer (Doctrine 5), independent of the platform `v1` contract.
    - Move the floating `v1` major tag to `v1.3.0`.
    - Verify the Marketplace listing reflects v1.3.0.
 
-   Tracking issue: [#25](https://github.com/Atlasent/atlasent-action/issues/25).
+   Tracking issue: [#25](https://github.com/AtlaSent/atlasent-action/issues/25).
 
 ## Phase 1 — Post-stabilization, ordered by impact
 
@@ -92,10 +96,10 @@ under the `v1` contract; flag-gated via control-plane `v2_proof_system`
 
 ## Cross-repo dependencies
 
-- **atlasent-api**: the `decision` enum (`allow|deny|hold|escalate`) and the `/v1-verify-permit` endpoint are on `main` and surfaced here.
+- **AtlaSent API**: the `decision` enum (`allow|deny|hold|escalate`) and the `/v1-verify-permit` endpoint are on `main` and surfaced here.
 - **atlasent-sdk**: no longer a runtime dep — `@atlasent/enforce` is a workspace package bundled into `dist/index.js` at build time. The pre-v1.3.0 "pin SDK version" item is moot.
-- **atlasent-docs**: needs a "CI gate" page pointing at Marketplace.
-- **atlasent-control-plane**: tenant flags `v2_batch`, `v2_streaming`, `v2_proof_system` (flag names retained per Doctrine 4).
+- **AtlaSent docs**: needs a "CI gate" page pointing at Marketplace.
+- **AtlaSent control plane**: tenant flags `v2_batch`, `v2_streaming`, `v2_proof_system` (flag names retained per Doctrine 4).
 
 ## Historical / preserved documents
 

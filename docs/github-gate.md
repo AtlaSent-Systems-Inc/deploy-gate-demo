@@ -7,8 +7,8 @@ from GitHub's own records whether the authorized deploy actually happened.
 
 Every step below is this action. There is no curl and no hand-written
 evidence. `admit-operation`, `establish-effect` and the Change Brief evaluate
-inputs need atlasent-action **v1.10.0 or later** (what `@v1` resolves to once
-that release is tagged).
+inputs need atlasent-action **v1.10.0 or later**. `@v1` already resolves to a
+release that includes them.
 
 ```
 change brief ─▶ evaluate (HOLD) ─▶ human approves in AtlaSent ─▶ claim + reevaluate ─▶ permit
@@ -78,7 +78,7 @@ jobs:
 
       # 1. What exactly is changing. Mints nothing, authorizes nothing.
       - id: brief
-        uses: Atlasent/atlasent-action@v1
+        uses: AtlaSent/atlasent-action@v1
         with:
           change-brief: "true"
           action: production.deploy
@@ -90,7 +90,7 @@ jobs:
       #    the runner is busy for that time). Approval alone authorizes
       #    nothing: the claim reevaluates and only then mints a permit.
       - id: evaluate
-        uses: Atlasent/atlasent-action@v1
+        uses: AtlaSent/atlasent-action@v1
         with:
           action: production.deploy
           target-id: service:payments
@@ -106,7 +106,7 @@ jobs:
       #    A replayed, expired, revoked or rebound permit is refused here and
       #    stays unspent.
       - id: admit
-        uses: Atlasent/atlasent-action@v1
+        uses: AtlaSent/atlasent-action@v1
         with:
           admit-operation: "true"
           permit-token: ${{ steps.evaluate.outputs.permit-token }}
@@ -143,7 +143,7 @@ jobs:
       actions: read
       deployments: read
     steps:
-      - uses: Atlasent/atlasent-action@v1
+      - uses: AtlaSent/atlasent-action@v1
         env:
           ATLASENT_API_KEY: ${{ secrets.ATLASENT_API_KEY }}
           ATLASENT_BASE_URL: ${{ secrets.ATLASENT_BASE_URL }}

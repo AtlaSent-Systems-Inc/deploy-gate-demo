@@ -21,7 +21,7 @@ action is free, drives API signups, and bills nothing itself.
 | Short description | from `action.yml` — do not fork a second description string |
 | Primary category | **Deployment** |
 | Secondary category | **Security** |
-| Pricing | Free (the action is open; usage is billed by the AtlaSent API per the approved pricing record — never through GitHub) |
+| Pricing | Free. The action is open source; AtlaSent plans are on https://www.atlasent.io/pricing. Nothing is billed through GitHub |
 
 ## Publish procedure (one-time)
 
@@ -36,13 +36,12 @@ action is free, drives API signups, and bills nothing itself.
 ## After publishing
 
 - Confirm the listing page renders the README correctly (badges, YAML blocks).
-- Add the Marketplace link to atlasent-docs' integration page and the
+- Add the Marketplace link to the AtlaSent docs GitHub Action page and the
   console onboarding "connect CI" step (follow-ups, not blockers).
 - Steady-state: nothing manual — RELEASING.md's existing "Confirm the
   Marketplace listing" step covers each release.
 
 ## What this listing is NOT
 
-No billing, no plans, no paid tiers through GitHub. All monetization stays
-on the governed action via the AtlaSent API (pricing decision record
-2026-07-31: $50 / 1,000 governed actions, parity across channels).
+No billing, no plans, no paid tiers through GitHub. AtlaSent plans are sold
+on https://www.atlasent.io/pricing, not through the Marketplace listing.

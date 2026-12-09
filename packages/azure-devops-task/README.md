@@ -271,9 +271,8 @@ Requirements: the org's Azure connection for the subscription must be
 `connected` with this resource group selected, and the pipeline's API key
 needs `evaluate:write`, `verify:execute`, `consequential_operations:write`
 and `azure_effect:verify`. Effect establishment for provider `azure` needs
-atlasent-api's Azure effect close-out (`establish-effect` with
-`azure_observation_id`, migration `20261680000000`) deployed on the runtime
-the pipeline targets.
+the AtlaSent runtime's Azure effect close-out (`establish-effect` with
+`azure_observation_id`) deployed on the runtime the pipeline targets.
 
 ```yaml
 variables:

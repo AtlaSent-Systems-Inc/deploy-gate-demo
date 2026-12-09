@@ -26,6 +26,9 @@
 > the internal `ROADMAP.md`
 > for the current generation matrix.
 
+> **Not current usage.** No `v2.x` tag of this action has been published.
+> Current usage is `AtlaSent/atlasent-action@v1`; see the [README](../README.md).
+
 Wave B of the internal umbrella v2 rollout. Companion implementation to plan PR #15.
 
 ## Status
@@ -56,5 +59,5 @@ settles.
 - B.AC4 wiring waits on review of the input shape (single vs list).
 - The v2.1 entry point is reviewable in `src/v21.ts` without touching
   the production action.
-- Endpoints behind both flags are gated by `atlasent-control-plane#5`
-  (now landed as control-plane#6).
+- Endpoints behind both flags are gated by an AtlaSent control-plane
+  change (since landed).

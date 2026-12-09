@@ -76,8 +76,8 @@ N action invocations = N HTTP round-trips. Move to one call.
 ## Cross-repo dependencies
 
 - `atlasent-sdk` v2 batch + streaming clients (this action calls them).
-- `atlasent-api` v2 batch + streaming endpoints.
-- `atlasent-docs` self-hosted runbook + GitHub App setup guide.
+- AtlaSent API batch + streaming endpoints.
+- AtlaSent docs: self-hosted runbook + GitHub App setup guide.
 
 ## Open action-lead questions
 

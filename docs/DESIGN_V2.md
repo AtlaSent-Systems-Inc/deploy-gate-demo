@@ -11,6 +11,11 @@
 > (Doctrine 5 — per-package SemVer independent of the platform).
 > Filename retained per Doctrine 4.
 
+> **Not current usage.** No `v2` tag of this action has been published, and
+> the inputs below (`atlasent-api-url`, `action-id`, `actor-id`) are not the
+> current inputs. Use `AtlaSent/atlasent-action@v1` as shown in the
+> [README](../README.md).
+
 ## Breaking Change
 
 `atlasent-action` v2 removes its bundled evaluator and calls `POST /v1-evaluate`
@@ -38,7 +43,7 @@ on the AtlaSent API instead. This is a **major version bump** (v2 tag).
 ## Example Usage (v2)
 
 ```yaml
-- uses: atlasent-systems-inc/atlasent-action@v2
+- uses: AtlaSent/atlasent-action@v2
   env:
     ATLASENT_API_KEY: ${{ secrets.ATLASENT_API_KEY }}
   with:
@@ -72,14 +77,14 @@ If the decision is `deny`, the action fails the workflow step by default
 
 ```yaml
 # v1 (deprecated)
-- uses: atlasent-systems-inc/atlasent-action@v1
+- uses: AtlaSent/atlasent-action@v1
   with:
     supabase-url: ${{ secrets.SUPABASE_URL }}
     supabase-anon-key: ${{ secrets.SUPABASE_ANON_KEY }}
     policy-file: .atlasent/policy.yaml
 
 # v2
-- uses: atlasent-systems-inc/atlasent-action@v2
+- uses: AtlaSent/atlasent-action@v2
   env:
     ATLASENT_API_KEY: ${{ secrets.ATLASENT_API_KEY }}
   with:

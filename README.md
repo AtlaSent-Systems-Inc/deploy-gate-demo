@@ -2,7 +2,7 @@
 
 GitHub Action that enforces execution-time AtlaSent authorization gates on deployments and other critical CI/CD actions.
 
-It is the pipeline step behind AtlaSent **Production Change Protection**. Enterprise teams that need coverage across many pipelines and change paths can [schedule an Enterprise call](https://cal.com/atlasent/discovery); everyone else can start free with an API key.
+AtlaSent is authorization infrastructure for consequential actions: start with production changes, then extend the same controls to AI agents. This Action is the pipeline step behind AtlaSent **Production Change Protection**. You can start free with an API key; plans are on the [pricing page](https://www.atlasent.io/pricing). Enterprise teams that need coverage across many pipelines and change paths can [schedule an Enterprise call](https://cal.com/atlasent/discovery).
 
 **Free, no account:** paste any public pull request into [Change Check](https://www.atlasent.io/change-check?utm_source=action&utm_medium=readme) to see what GitHub can prove about it: who approved which revision, which checks passed on the exact code that merged, and what GitHub can't show. For a private repository, run it inside GitHub with this Action: see [Change Check for private repositories](#change-check-for-private-repositories).
 
@@ -67,7 +67,7 @@ jobs:
     steps:
       - name: Authorization gate
         id: gate
-        uses: Atlasent/atlasent-action@v1
+        uses: AtlaSent/atlasent-action@v1
         env:
           ATLASENT_API_KEY: ${{ secrets.ATLASENT_API_KEY }}
         with:
@@ -136,7 +136,7 @@ steps:
       subject-path: widget-1.2.3.tgz
   - id: digest
     run: echo "digest=sha256:$(sha256sum widget-1.2.3.tgz | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
-  - uses: AtlaSent-Systems-Inc/atlasent-action@v1
+  - uses: AtlaSent/atlasent-action@v1
     env:
       ATLASENT_API_KEY: ${{ secrets.ATLASENT_API_KEY }}   # needs idp_broker:mint
       ATLASENT_BASE_URL: ${{ secrets.ATLASENT_BASE_URL }}
@@ -161,8 +161,8 @@ The gate:
 The step fails closed with `verify-error-code=ASSERTION_UNVERIFIED` when
 `artifact-digest` is not `sha256:<64 hex>`, when `target-id` is missing, or when
 the issuer refuses (for example, no attestation exists for the digest). The
-runtime side, including signer and trust-root setup, is documented in
-atlasent-api `docs/runbooks/SUPPLY_CHAIN_ASSERTION_ISSUER.md`.
+issuer, its signer and its trust root run on the AtlaSent runtime, not in this
+Action.
 
 ## Azure DevOps Pipelines
 
@@ -240,7 +240,7 @@ Provide `GITHUB_TOKEN` when the policy depends on review evidence:
 ```yaml
 - name: Authorization gate
   id: gate
-  uses: Atlasent/atlasent-action@v1
+  uses: AtlaSent/atlasent-action@v1
   env:
     ATLASENT_API_KEY: ${{ secrets.ATLASENT_API_KEY }}
     ATLASENT_BASE_URL: ${{ secrets.ATLASENT_BASE_URL }}
@@ -297,7 +297,7 @@ and always see the original deny.
 ```yaml
 - name: Authorization gate
   id: gate
-  uses: Atlasent/atlasent-action@v1
+  uses: AtlaSent/atlasent-action@v1
   env:
     ATLASENT_API_KEY: ${{ secrets.ATLASENT_API_KEY }}
     ATLASENT_BASE_URL: ${{ secrets.ATLASENT_BASE_URL }}
@@ -363,7 +363,7 @@ jobs:
       execution_hash: ${{ steps.gate.outputs.execution-hash }}
     steps:
       - id: gate
-        uses: Atlasent/atlasent-action@v1
+        uses: AtlaSent/atlasent-action@v1
         env:
           ATLASENT_API_KEY: ${{ secrets.ATLASENT_API_KEY }}
           ATLASENT_BASE_URL: ${{ secrets.ATLASENT_BASE_URL }}
@@ -397,7 +397,7 @@ jobs:
           fi
 
       - id: verify
-        uses: Atlasent/atlasent-action@v1
+        uses: AtlaSent/atlasent-action@v1
         env:
           ATLASENT_API_KEY: ${{ secrets.ATLASENT_API_KEY }}
           ATLASENT_BASE_URL: ${{ secrets.ATLASENT_BASE_URL }}
@@ -443,7 +443,7 @@ The same execution contract can gate a provisioned clinical action:
 ```yaml
 - name: Clinical unblinding gate
   id: gate
-  uses: Atlasent/atlasent-action@v1
+  uses: AtlaSent/atlasent-action@v1
   env:
     ATLASENT_API_KEY: ${{ secrets.ATLASENT_API_KEY }}
     ATLASENT_BASE_URL: ${{ secrets.ATLASENT_BASE_URL }}
@@ -545,7 +545,7 @@ AtlaSent Console:
 ```yaml
       - name: AtlaSent gate
         id: gate
-        uses: Atlasent/atlasent-action@v1
+        uses: AtlaSent/atlasent-action@v1
         env:
           ATLASENT_API_KEY: ${{ secrets.ATLASENT_API_KEY }}
           ATLASENT_BASE_URL: ${{ secrets.ATLASENT_BASE_URL }}
@@ -643,7 +643,7 @@ decision.
 
 ```yaml
       - name: AtlaSent gate
-        uses: Atlasent/atlasent-action@v1
+        uses: AtlaSent/atlasent-action@v1
         env:
           ATLASENT_API_KEY: ${{ secrets.ATLASENT_API_KEY }}
           ATLASENT_BASE_URL: ${{ secrets.ATLASENT_BASE_URL }}
@@ -677,7 +677,7 @@ SHA, changed files, check-run conclusions) and call AtlaSent's
 ```yaml
       - name: AtlaSent Change Brief
         id: brief
-        uses: Atlasent/atlasent-action@v1
+        uses: AtlaSent/atlasent-action@v1
         env:
           ATLASENT_API_KEY: ${{ secrets.ATLASENT_API_KEY }}
           ATLASENT_BASE_URL: ${{ secrets.ATLASENT_BASE_URL }}
@@ -689,7 +689,7 @@ SHA, changed files, check-run conclusions) and call AtlaSent's
 
       - name: AtlaSent gate
         id: gate
-        uses: Atlasent/atlasent-action@v1
+        uses: AtlaSent/atlasent-action@v1
         env:
           ATLASENT_API_KEY: ${{ secrets.ATLASENT_API_KEY }}
           ATLASENT_BASE_URL: ${{ secrets.ATLASENT_BASE_URL }}
@@ -765,7 +765,7 @@ jobs:
     permissions:
       id-token: write   # GitHub workload identity for the solo_operator.attest mint
     steps:
-      - uses: Atlasent/atlasent-action@v1
+      - uses: AtlaSent/atlasent-action@v1
         id: attest
         env:
           ATLASENT_API_KEY: ${{ secrets.ATLASENT_API_KEY }}
@@ -786,7 +786,8 @@ jobs:
       id-token: write
       pull-requests: write
     steps:
-      - uses: Atlasent/atlasent-action@v1
+      - uses: AtlaSent/atlasent-action@v1
+        id: gate
         env:
           ATLASENT_API_KEY: ${{ secrets.ATLASENT_API_KEY }}
           ATLASENT_BASE_URL: ${{ secrets.ATLASENT_BASE_URL }}
@@ -796,7 +797,8 @@ jobs:
           environment: live
           artifact-digest: ${{ needs.build.outputs.digest }}
           solo-operator-context: "true"
-      - run: ./scripts/deploy.sh
+      - if: steps.gate.outputs.verified == 'true'   # gate on verified, not decision
+        run: ./scripts/deploy.sh
 ```
 
 `solo-operator-action-class-id` is a UUID — find it via the AtlaSent console
@@ -814,7 +816,7 @@ each time, or the attestation and the evaluate call derive different hashes
 and the control denies):
 
 ```yaml
-      - uses: Atlasent/atlasent-action@v1
+      - uses: AtlaSent/atlasent-action@v1
         with:
           solo-operator-attest: "true"
           action: control.override
@@ -895,8 +897,9 @@ that would close each gap, and what this can't see. The same data is in the
 sentence in `change-check-summary`.
 
 **Permissions.** GitHub's documentation lists these repository permissions for
-the calls this mode makes; they have not yet been exercised from a workflow
-run against a private repository:
+the calls this mode makes. They were exercised from workflow runs against two
+private repositories on 2026-11-29; see
+[docs/acceptance/change-check-private-repo.md](docs/acceptance/change-check-private-repo.md):
 
 | Permission | Used for |
 |---|---|
@@ -931,7 +934,7 @@ fails the step — it is pure GitHub-facing signal, in the same
 never-authorizes-anything spirit as governance-agent findings (see below).
 
 ```yaml
-      - uses: Atlasent/atlasent-action@v1
+      - uses: AtlaSent/atlasent-action@v1
         env:
           GITHUB_TOKEN: ${{ github.token }}
         with:
@@ -968,7 +971,7 @@ Outputs: `posture-findings` (JSON array, one entry per signal — see
 distinct bucket, never folded into "not observable"). A job summary table is
 also written.
 
-## Rehearsal mode (atlasent-console#3377)
+## Rehearsal mode
 
 Rehearsal mode lets you prove, from your own workflow, that the AtlaSent
 runtime refuses what it should and allows what it should for one protected
@@ -1030,7 +1033,7 @@ jobs:
       id-token: write         # GitHub workload identity, minted per call
       contents: read
     steps:
-      - uses: AtlaSent-Systems-Inc/atlasent-action@v1
+      - uses: AtlaSent/atlasent-action@v1
         env:
           ATLASENT_API_KEY: ${{ secrets.ATLASENT_API_KEY }}   # evaluate:write, verify:execute, idp_broker:mint, approvals:read
           ATLASENT_BASE_URL: ${{ secrets.ATLASENT_BASE_URL }}
@@ -1074,10 +1077,10 @@ They do not change the core rule: a protected execution path should proceed only
 when its required authorization and verification checks have actually passed.
 
 For agent-tool interception rather than GitHub CI, use the public
-[`atlasent-mcp-server`](https://github.com/Atlasent/atlasent-mcp-server)
-or the public [`atlasent-sdk`](https://github.com/Atlasent/atlasent-sdk).
+[`atlasent-mcp-server`](https://github.com/AtlaSent/atlasent-mcp-server)
+or the public [`atlasent-sdk`](https://github.com/AtlaSent/atlasent-sdk).
 For independent audit-chain verification, use
-[`atlasent-verify`](https://github.com/Atlasent/atlasent-verify).
+[`atlasent-verify`](https://github.com/AtlaSent/atlasent-verify).
 
 ## Security
 
