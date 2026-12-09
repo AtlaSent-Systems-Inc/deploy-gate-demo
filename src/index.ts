@@ -5,7 +5,7 @@
 //                           see docs/trajectory-verify.md); checked before
 //                           every other mode below
 //   release-mode set      → POST-deploy candidate registration + verify
-//                           against atlasent-control-plane /v1/release/*
+//                           against the control-plane /v1/release/*
 //   vqp-snapshot-id set   → VQP re-derivation audit (hash check + optional
 //                           AI rerun drift detection) via v1-verify-vqp
 //   posture-scan=true     → advisory GitHub security-posture report

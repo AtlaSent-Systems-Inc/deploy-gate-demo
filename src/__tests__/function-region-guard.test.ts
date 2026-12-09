@@ -17,7 +17,7 @@ const REGION_MODULE = path.join("packages", "enforce", "src", "functionRegion.ts
 // AtlaSent runtime's edge functions. Each needs a reason.
 const NOT_RUNTIME_CALLERS: Record<string, string> = {
   "src/index.ts": "its own fetches go to the GitHub API and Slack/webhooks; runtime calls are delegated to modules covered here",
-  "src/releaseCandidate.ts": "calls the atlasent-control-plane release API, not a Supabase edge function",
+  "src/releaseCandidate.ts": "calls the AtlaSent control-plane release API, not a Supabase edge function",
 };
 
 function sourceFiles(): string[] {

@@ -12,7 +12,7 @@ This repository is public, and so are its pull requests, issues, comments, commi
 
 ## Architecture baseline
 
-> Canonical cross-repo reference: [`atlasent-docs/architecture/ARCHITECTURE-BASELINE.md`](https://github.com/AtlaSent/atlasent-docs/blob/main/architecture/ARCHITECTURE-BASELINE.md)
+> Canonical cross-repo reference: the internal architecture baseline (`ARCHITECTURE-BASELINE.md`), available to maintainers. It is not public.
 
 This repo's role: **CI/CD integration layer** — the published GitHub Action that wires the AtlaSent runtime API into any workflow. Wire-type source of truth is `atlasent-api`; this repo adds no authorization state.
 
@@ -366,8 +366,8 @@ Required secrets: `ATLASENT_API_KEY`, `ATLASENT_BASE_URL`.
 > never produce.
 >
 > Verified by reading this repo's own `package.release` evaluations on the
-> runtime system of record (read-only, founder-authorized, no new standing
-> production-read capability), not from a workflow log or an issue status:
+> runtime system of record (read-only), not from a workflow log or an issue
+> status:
 >
 > | When (UTC) | ref | event | Decision |
 > |---|---|---|---|
@@ -396,10 +396,9 @@ Required secrets: `ATLASENT_API_KEY`, `ATLASENT_BASE_URL`.
 > seeded into another, however correct the template is. This repo's key
 > resolves to a tenant that carries its template. `atlasent-sdk`'s does
 > not, which is why every npm and framework-package publish there has been
-> denied since 2026-08-22 while this repo's releases work. Full diagnosis,
-> with identifiers, is in `atlasent-internal`
-> `planning/PACKAGE_RELEASE_GATE_ORG_TARGETING_2026-09-22.md`; identifiers
-> are deliberately kept out of this public repo.
+> denied since 2026-08-22 while this repo's releases work. The full
+> diagnosis, with identifiers, is kept in internal records, deliberately
+> out of this public repo.
 
 ## Branch convention
 

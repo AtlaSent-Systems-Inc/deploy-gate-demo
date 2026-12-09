@@ -1,7 +1,6 @@
 // Post-deploy release candidate registration + verification.
 //
-// Wires into the atlasent-control-plane release surface added in
-// AtlaSent-Systems-Inc/atlasent-control-plane#65:
+// Wires into the AtlaSent control-plane release API:
 //   POST   /v1/release/candidates
 //   POST   /v1/release/candidates/:id/verify/runtime
 //   POST   /v1/release/candidates/:id/verify/deploy
