@@ -55,7 +55,7 @@ sent to the API — only `payloadHash`.
 Example workflow:
 
 ```yaml
-- uses: atlasent-systems/atlasent-action@v2
+- uses: AtlaSent/atlasent-action@v2
   id: gate
   env:
     ATLASENT_API_KEY: ${{ secrets.ATLASENT_KEY }}

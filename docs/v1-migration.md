@@ -35,7 +35,7 @@ v1 adds these outputs (see `action.yml` for the full list):
 
 **Before (pre-release):**
 ```yaml
-- uses: atlasent-systems-inc/atlasent-action@v0
+- uses: AtlaSent/atlasent-action@v0
   with:
     api_key: ${{ secrets.ATLASENT_API_KEY }}
     action_type: deploy

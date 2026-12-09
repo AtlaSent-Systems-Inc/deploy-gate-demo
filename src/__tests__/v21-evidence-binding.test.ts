@@ -38,7 +38,7 @@ const mockEmitEvidence = emitEvidenceEvent as ReturnType<typeof vi.fn>;
 const mockMintIdentity = mintGithubActionsActorIdentity as ReturnType<typeof vi.fn>;
 
 const TRUSTED_ENV = {
-  GITHUB_REPOSITORY: "AtlaSent-Systems-Inc/atlasent-action",
+  GITHUB_REPOSITORY: "AtlaSent/atlasent-action",
   GITHUB_REF: "refs/heads/main",
   GITHUB_SHA: "1111111111111111111111111111111111111111",
   GITHUB_RUN_ID: "777",

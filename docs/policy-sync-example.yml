@@ -36,7 +36,7 @@ jobs:
 
       - name: AtlaSent policy sync (dry run)
         id: sync
-        uses: atlasent-systems-inc/atlasent-action@main
+        uses: AtlaSent/atlasent-action@main
         env:
           ATLASENT_API_KEY: ${{ secrets.ATLASENT_API_KEY }}
         with:
@@ -84,7 +84,7 @@ jobs:
 
       - name: AtlaSent policy sync (apply)
         id: sync
-        uses: atlasent-systems-inc/atlasent-action@main
+        uses: AtlaSent/atlasent-action@main
         env:
           ATLASENT_API_KEY: ${{ secrets.ATLASENT_API_KEY }}
         with:

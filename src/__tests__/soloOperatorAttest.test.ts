@@ -19,11 +19,11 @@ const ASSERTION = {
 function sourceWithSha(sha: string) {
   return {
     issuer: "https://token.actions.githubusercontent.com" as const,
-    repository: "AtlaSent-Systems-Inc/app",
+    repository: "AtlaSent/app",
     repository_id: "123",
     ref: "refs/heads/main",
     sha,
-    workflow_ref: "AtlaSent-Systems-Inc/app/.github/workflows/deploy.yml@refs/heads/main",
+    workflow_ref: "AtlaSent/app/.github/workflows/deploy.yml@refs/heads/main",
     actor: "bettyc925",
     actor_id: "112233",
     run_id: "778899",

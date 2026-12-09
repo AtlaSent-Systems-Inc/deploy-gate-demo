@@ -243,7 +243,7 @@ describe("evaluateMany", () => {
 // ─────────────────────────────────────────────────────────────────────────
 describe("bindTrustedStateSnapshot (issue #148)", () => {
   const TRUSTED_ENV = {
-    GITHUB_REPOSITORY: "AtlaSent-Systems-Inc/atlasent-action",
+    GITHUB_REPOSITORY: "AtlaSent/atlasent-action",
     GITHUB_REF: "refs/heads/main",
     GITHUB_SHA: "cafef00dcafef00dcafef00dcafef00dcafef00d".slice(0, 40),
     GITHUB_WORKFLOW: "Deploy",
@@ -404,7 +404,7 @@ describe("bindTrustedStateSnapshot (issue #148)", () => {
 describe("evaluateMany sends the trusted state_snapshot on the wire (issue #148)", () => {
   const fetchMock = vi.fn();
   const TRUSTED_ENV = {
-    GITHUB_REPOSITORY: "AtlaSent-Systems-Inc/atlasent-action",
+    GITHUB_REPOSITORY: "AtlaSent/atlasent-action",
     GITHUB_REF: "refs/heads/main",
     GITHUB_SHA: "1111111111111111111111111111111111111111",
     GITHUB_RUN_ID: "555",

@@ -12,7 +12,7 @@ This repository is public, and so are its pull requests, issues, comments, commi
 
 ## Architecture baseline
 
-> Canonical cross-repo reference: [`atlasent-docs/architecture/ARCHITECTURE-BASELINE.md`](https://github.com/AtlaSent-Systems-Inc/atlasent-docs/blob/main/architecture/ARCHITECTURE-BASELINE.md)
+> Canonical cross-repo reference: [`atlasent-docs/architecture/ARCHITECTURE-BASELINE.md`](https://github.com/AtlaSent/atlasent-docs/blob/main/architecture/ARCHITECTURE-BASELINE.md)
 
 This repo's role: **CI/CD integration layer** — the published GitHub Action that wires the AtlaSent runtime API into any workflow. Wire-type source of truth is `atlasent-api`; this repo adds no authorization state.
 
@@ -192,7 +192,7 @@ jobs:
     steps:
       - name: AtlaSent gate
         id: gate
-        uses: AtlaSent-Systems-Inc/atlasent-action@v1
+        uses: AtlaSent/atlasent-action@v1
         env:
           ATLASENT_API_KEY: ${{ secrets.ATLASENT_API_KEY }}
           ATLASENT_BASE_URL: ${{ secrets.ATLASENT_BASE_URL }}
@@ -228,7 +228,7 @@ jobs:
 
       - name: AtlaSent verify
         id: verify
-        uses: AtlaSent-Systems-Inc/atlasent-action@v1
+        uses: AtlaSent/atlasent-action@v1
         env:
           ATLASENT_API_KEY: ${{ secrets.ATLASENT_API_KEY }}
           ATLASENT_BASE_URL: ${{ secrets.ATLASENT_BASE_URL }}
@@ -286,7 +286,7 @@ the `build`/`authorize` split entirely.
 ### Batch evaluation
 
 ```yaml
-      - uses: AtlaSent-Systems-Inc/atlasent-action@v1
+      - uses: AtlaSent/atlasent-action@v1
         env:
           ATLASENT_API_KEY: ${{ secrets.ATLASENT_API_KEY }}
           ATLASENT_BASE_URL: ${{ secrets.ATLASENT_BASE_URL }}
@@ -301,7 +301,7 @@ the `build`/`authorize` split entirely.
 ### Policy sync (dry-run on PRs, live on main)
 
 ```yaml
-      - uses: AtlaSent-Systems-Inc/atlasent-action@v1
+      - uses: AtlaSent/atlasent-action@v1
         env:
           ATLASENT_API_KEY: ${{ secrets.ATLASENT_API_KEY }}
           ATLASENT_BASE_URL: ${{ secrets.ATLASENT_BASE_URL }}
