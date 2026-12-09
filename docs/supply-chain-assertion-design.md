@@ -1,48 +1,23 @@
 # Design: `supply_chain.v1` assertion issuance
 
-Status: **scoping only — no implementation in this PR.** Written to close
-Named Follow-up #2 from `atlasent-control-plane`'s CLAUDE.md ("build
-`supply_chain` assertion issuance in `atlasent-action`") with a concrete plan,
-since a real implementation needs cross-repo work this session can't do or
-verify alone (see "Why this needs a dedicated session" below).
+Status: **original design record.** The `artifact.release` path this
+document scoped has since shipped: see "Artifact release with verified
+provenance (`artifact.release`)" in the [README](../README.md). The text below
+is kept as the design rationale. Where it describes runtime pieces as missing,
+it describes the state when it was written.
 
-## 1. Current urgency: re-checked against control-plane PR #180
+## 1. Why this exists
 
-The reason this follow-up existed — three publish gates
-(`publish-images.yml`, `publish-marketplace-images.yml`,
-`package-helm-oci.yml`) in `atlasent-control-plane` blocked on
-`artifact.release`, which requires a `supply_chain` assertion this repo
-can't mint — **no longer applies to those three gates specifically.**
-
-An internal control-plane PR (open, draft, not yet merged as of this
-writing; not public)
-re-targets all three from `artifact.release` to `package.release`, with a
-live production query as evidence: `artifact.release` has exactly one row in
-runtime prod (`org_id: null`, the unprovisioned Canon template, zero active
-`constraint_bundles`) — no org has ever provisioned it. `package.release` is
-live today with active bundles in 5 orgs, one of which (the AtlaSent release
-org — id omitted, this is a PUBLIC repo) already gates real release workflows
-for this repo, `atlasent-verify`, and `atlasent-sdk`, and is `role-only` with
-`required_assertion_classes` empty — no `supply_chain` assertion needed.
-`atlasent-action`'s own `release.yml` already dogfoods this exact
-`package.release` gate (see `RELEASING.md` step 2 / `CLAUDE.md` "Release
-process").
-
-PR #180's own body states the supply-chain-assertion-issuer follow-up "stays
-withdrawn — not needed for this action type" for those three gates.
-
-**Consequence: this design doc is not blocking anything today.** It exists
-because `artifact.release` (CANON-000002) is still a real Canon action any
-future publish-shaped gate could reasonably target — its `role-only` +
-`supply_chain` authorization pattern is a correct semantic fit for "a
-build produced this exact artifact and it wasn't tampered with in transit,"
-which `package.release`'s pure role check does not attest to. Building this
-capability once, correctly, is worth having on the shelf.
+`artifact.release` (CANON-000002) is a Canon action any publish-shaped gate can
+target. Its `role-only` + `supply_chain` authorization pattern is a correct
+semantic fit for "a build produced this exact artifact and it wasn't tampered
+with in transit," which `package.release`'s pure role check does not attest
+to. Building this capability once, correctly, is worth having on the shelf.
 
 ## 2. What the Canon action requires
 
-Source: `atlasent` repo, `contract/canonical-actions/ACT-0002-artifact-release.yaml`
-(canon_id `CANON-000002`, slug `artifact.release`).
+Source: the AtlaSent Protected Action Canon entry for `artifact.release`
+(canon_id `CANON-000002`, `ACT-0002`).
 
 ```yaml
 gate_flags:
@@ -73,8 +48,8 @@ The spec's own test cases pin the expected shape precisely:
   calling.
 
 So a `supply_chain` assertion is not "an extra JSON field the workflow
-fills in" — per `atlasent-api`'s own IMPL-029 doctrine (Canon identity ≠
-Canon conformance), a caller-declared `context.*` field is never an
+fills in" — per the AtlaSent runtime's rule that Canon identity is not Canon
+conformance, a caller-declared `context.*` field is never an
 acceptable substitute for a fact the CAR expects to be platform-verified.
 The assertion has to be **independently checkable by the runtime**, the same
 way `actor_identity.v1` is today (see next section) — not merely present.
@@ -179,19 +154,19 @@ This is why the task's own instructions call for a design doc rather than
 code: every one of these lives outside `atlasent-action` and needs its own
 review.
 
-1. **New `atlasent-api` broker endpoint** (`v1-idp-broker/mint/supply-chain-assertion`
+1. **New AtlaSent runtime broker endpoint** (`v1-idp-broker/mint/supply-chain-assertion`
    or equivalent) that verifies the OIDC token, calls GitHub's Artifact
    Attestations API server-side, and signs the resulting assertion. No such
    endpoint exists today (only `mint/actor-identity` does).
-2. **Wire type addition.** Per `atlasent`'s CLAUDE.md, any new wire shape
-   goes through `contract/schemas/` first, then `atlasent-api/packages/types/`
-   and `atlasent-sdk`'s drift detector — a `supply_chain.v1` assertion type
+2. **Wire type addition.** Any new wire shape goes through the AtlaSent
+   contract schemas first, then the runtime's wire types and `atlasent-sdk`'s
+   drift detector — a `supply_chain.v1` assertion type
    needs to be added there before any repo can safely consume it.
 3. **Evaluate-handler validation.** Whether `v1-evaluate/handler.ts`
    currently validates `required_assertion_classes` from the CAR against a
    posted assertion at all (vs. relying entirely on the seeded
    `constraint_bundle`'s own template rules) is **unverified** from this
-   session — that needs to be confirmed in `atlasent-api` before assuming
+   session — that needs to be confirmed in the AtlaSent runtime before assuming
    this broker-minted assertion would even be checked server-side once
    issued.
 4. **Product/security decision on `provenance_verified_by`.** Whether GitHub
@@ -199,15 +174,12 @@ review.
    whether cosign/in-toto signing should be required/preferred, is a
    judgment call that should get its own review rather than being decided
    inside a single PR.
-5. **Org provisioning.** Per follow-up #1 in `atlasent-control-plane`'s
-   CLAUDE.md (explicitly out of scope for this doc too), nobody has
-   confirmed any org actually wants `artifact.release` provisioned yet —
-   building the issuer before there's a seeded policy to satisfy would be
-   premature.
+5. **Org provisioning.** An organization needs a seeded `artifact.release`
+   policy before the issuer has anything to satisfy; provisioning it is out
+   of scope for this doc.
 
 ## 7. Recommended next step
 
-Not urgent (see §1) — no CI is blocked on this today. When picked up, start
-with #3 above (confirm the evaluate handler's assertion-validation behavior
-in `atlasent-api`) before writing any broker code, since it determines
+When picked up, start with #3 above (confirm the evaluate handler's
+assertion-validation behavior in the AtlaSent runtime) before writing any broker code, since it determines
 whether steps 4–6 in this doc's plugin plan are even meaningful as designed.

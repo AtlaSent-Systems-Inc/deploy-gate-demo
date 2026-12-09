@@ -1,6 +1,6 @@
 # Salesforce change gate — customer starter
 
-This is the customer-owned seam for a Salesforce sandbox proof. Your GitHub repository never calls or clones the private `atlasent-api` source repository. The workflow calls your deployed AtlaSent runtime over HTTPS through the public, commit-pinned AtlaSent Action.
+This is the customer-owned seam for a Salesforce sandbox proof. Your GitHub repository never calls or clones any private AtlaSent source repository. The workflow calls your deployed AtlaSent runtime over HTTPS through the public, commit-pinned AtlaSent Action.
 
 The proof is intentionally narrow:
 

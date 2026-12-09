@@ -29,7 +29,7 @@ We acknowledge all reports within **2 business days**.
 | Previous minor release | Security fixes only |
 | Older releases | No |
 
-Pin to a specific SHA for maximum supply-chain safety: `uses: atlasent-systems-inc/atlasent-action@<sha>`.
+Pin to a specific SHA for maximum supply-chain safety: `uses: AtlaSent/atlasent-action@<sha>`.
 
 ## Disclosure policy
 
@@ -64,7 +64,7 @@ We follow [responsible disclosure](https://cheatsheetseries.owasp.org/cheatsheet
 ## Recommended usage
 
 ```yaml
-- uses: Atlasent/atlasent-action@v1  # pin to SHA in production
+- uses: AtlaSent/atlasent-action@v1  # pin to SHA in production
   env:
     ATLASENT_API_KEY: ${{ secrets.ATLASENT_API_KEY }}
     ATLASENT_BASE_URL: ${{ secrets.ATLASENT_BASE_URL }}

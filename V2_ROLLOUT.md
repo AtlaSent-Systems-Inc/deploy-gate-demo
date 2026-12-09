@@ -28,6 +28,9 @@
 > the internal `ROADMAP.md`
 > for the current generation matrix.
 
+> **Not current usage.** No `v2.x` tag of this action has been published.
+> Current usage is `AtlaSent/atlasent-action@v1`; see the [README](README.md).
+
 **Status:** plan · **Wave:** B (action SDK pin + batch + streaming-wait) · **Updated:** 2026-04-26
 
 > **V1 GA — 2026-05-17.** V1 substrate frozen — the canonical foundation
@@ -59,7 +62,7 @@ Each item ships with a fallback path so the v2.0 code stays byte-identical until
 
 ## Tenant-flag matrix
 
-| Flag (from `atlasent-control-plane`) | Code path |
+| Flag (from the AtlaSent control plane) | Code path |
 |---|---|
 | `v2_batch=true` | `evaluateMany` → `POST /v1-evaluate/batch` |
 | `v2_batch=false` (default) | per-item loop on `/v1-evaluate` (today's behavior) |
@@ -80,14 +83,14 @@ agent is CI infrastructure, not a wellness app. But:
 
 1. Plan PR #15 input-shape decision (single vs list, auto-detect)
 2. B.AC1–3 in flight as draft PR #16 (modules sit alongside v2.0 entry, not yet wired)
-3. B.AC4 wiring once API endpoints (`/v1-evaluate/batch`, `/v1-evaluate/stream`) are deployed (Waqas lane)
+3. B.AC4 wiring once API endpoints (`/v1-evaluate/batch`, `/v1-evaluate/stream`) are deployed
 4. v1.2.0 polish (target-id input + risk-score output, draft PR #17) lands FIRST so v2.1 stacks cleanly
 
 ## Cross-repo dependencies
 
 - **atlasent-sdk**: 2.x publish must precede B.AC1
-- **atlasent-api**: `/v1-evaluate/batch`, `/v1-evaluate/stream`, plus the `evaluations[].id` correlation field — all Waqas lane
-- **atlasent-control-plane**: `v2_batch` and `v2_streaming` per-tenant flags
+- **AtlaSent API**: `/v1-evaluate/batch`, `/v1-evaluate/stream`, plus the `evaluations[].id` correlation field
+- **AtlaSent control plane**: `v2_batch` and `v2_streaming` per-tenant flags
 - **atlasent-examples**: `flows/01-deploy-gate` becomes the canonical example workflow; updated in `flows/00-golden-path` once v2.1 ships
 
 ## Out of scope for v2.1

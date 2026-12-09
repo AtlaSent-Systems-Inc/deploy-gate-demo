@@ -1,5 +1,8 @@
 # atlasent-action — V1 Plan
 
+> Historical plan written before v1.0.0 shipped; the checklist below was not
+> kept up to date. For current usage see the [README](../README.md).
+
 **Role:** GitHub Action that gates deploys behind an AtlaSent permit.
 Drop-in CI step. Blocks merge / deploy if no permit issued.
 
@@ -11,7 +14,7 @@ every production deploy was pre-authorized by a named approver — the
 
 ## V1 gates
 
-- [ ] Published to GitHub Marketplace under `atlasent-systems-inc/atlasent-action@v1`.
+- [ ] Published to GitHub Marketplace under `AtlaSent/atlasent-action@v1`.
 - [ ] Uses the TypeScript SDK from `atlasent-sdk` instead of raw `fetch`.
 - [ ] Honors `ATLASENT_API_KEY` + `ATLASENT_ENV` inputs; fails closed
       if either is missing.
@@ -20,7 +23,7 @@ every production deploy was pre-authorized by a named approver — the
 - [ ] Test mode (`mode: advisory`) logs the decision without blocking;
       enforced mode blocks on `deny` / `hold`.
 - [ ] README has a 3-line copy-paste for a production.deploy gate.
-- [ ] E2E test: the action runs against a staging atlasent-api org on
+- [ ] E2E test: the action runs against a staging AtlaSent runtime org on
       every PR.
 - [ ] Tag-based release: `v1.0.0`, plus a moving `v1` major tag.
 - [ ] SECURITY.md describes the threat model (action tampering via
